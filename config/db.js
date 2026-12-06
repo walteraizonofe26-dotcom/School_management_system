@@ -5,7 +5,7 @@ import {env} from "./env.js";
 export async function connectDB(){
     mongoose.set("strictQuery", true);
 
-    mongoose.connection.on("connect", ()=> console.log("MongoDB connected to application successfully: secure school-database"))
+    mongoose.connection.on("connected", ()=> console.log("MongoDB connected to application successfully: secure school-database"))
     mongoose.connection.on("disconnected", ()=> console.warn("Disconnected from database: Attempting to reconnect"))
     mongoose.connection.on("error", (error)=> console.error("MongoDB error", error.message))
 
